@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vocab Quest</title>
+<style>
+body{font-family:Arial;text-align:center;background:#1e3c72;color:white;padding:40px}
+.card{background:white;color:black;padding:30px;border-radius:16px;max-width:600px;margin:auto}
+button{padding:10px;margin:5px;border-radius:8px}
+.correct{background:green;color:white}
+.wrong{background:red;color:white}
+</style>
+</head>
+
+<body>
+
+<h1>⚔️ Vocab Quest ⚔️</h1>
+
+<div class="card">
+<h2 id="word"></h2>
+<div id="choices"></div>
+<p id="score"></p>
+<button onclick="next()">Next</button>
+</div>
+
+<script>
+
+const questions=[
+{word:"Anecdote",choices:["Short personal story","Huge building","Science test","Argument"],correct:0},
+{word:"Benevolent",choices:["Kind and generous","Angry","Expensive","Loud"],correct:0},
+{word:"Camaraderie",choices:["Friendship in a group","Machine","Danger","Prize"],correct:0},
+{word:"Divergent",choices:["Going different directions","Identical","Quiet","Fast"],correct:0},
+{word:"Hackneyed",choices:["Overused idea","Brand new","Dangerous","Secret"],correct:0},
+{word:"Integrity",choices:["Strong morals","Treasure","Speed","Fear"],correct:0},
+{word:"Longevity",choices:["Long life","Noise","Crowd","Decision"],correct:0},
+{word:"Opulent",choices:["Very luxurious","Tiny","Broken","Confusing"],correct:0},
+{word:"Resilient",choices:["Recovers quickly","Fragile","Heavy","Angry"],correct:0},
+{word:"Spurious",choices:["Fake","Helpful","Bright","Happy"],correct:0}
+]
+
+let current=0
+let score=0
+
+function load(){
+let q=questions[current]
+document.getElementById("word").innerText=q.word
+let html=""
+q.choices.forEach((c,i)=>{
+html+=`<button onclick="check(${i})">${c}</button><br>`
+})
+document.getElementById("choices").innerHTML=html
+}
+
+function check(i){
+let q=questions[current]
+if(i===q.correct){score++}
+document.getElementById("score").innerText="Score: "+score
+}
+
+function next(){
+current++
+if(current>=questions.length){
+document.body.innerHTML="<h1>You finished!</h1><h2>Score "+score+"/10</h2>"
+return
+}
+load()
+}
+
+load()
+
+</script>
+
+</body>
+</html>
